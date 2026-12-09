@@ -1,0 +1,238 @@
+.booking {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5.5rem 0;
+  background-image: var(--booking-bg);
+  background-size: cover;
+  background-position: center;
+  color: var(--paper);
+}
+
+.booking-bg-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.booking-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, rgba(15, 47, 32, 0.84) 0%, rgba(15, 47, 32, 0.76) 55%, rgba(15, 47, 32, 0.7) 100%);
+}
+
+.booking-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.booking-info .section-title {
+  color: var(--paper);
+}
+
+.booking-lead {
+  margin-top: 1.1rem;
+  font-size: 1.05rem;
+  color: rgba(255, 253, 247, 0.85);
+  max-width: 30rem;
+}
+
+.booking-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.2rem;
+}
+
+.booking-details h3 {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-2);
+  margin-bottom: 0.8rem;
+}
+
+.booking-details h3:not(:first-child) {
+  margin-top: 1.6rem;
+}
+
+.booking-details ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.booking-details li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: rgba(255, 253, 247, 0.9);
+  border-bottom: 1px solid rgba(255, 253, 247, 0.16);
+  padding-bottom: 0.55rem;
+}
+
+.booking-details p {
+  font-size: 0.95rem;
+  color: rgba(255, 253, 247, 0.9);
+}
+
+.booking-details a {
+  color: var(--gold-2);
+  text-decoration: none;
+}
+
+.booking-details a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- form ---------- */
+.booking-form-wrap {
+  position: relative;
+}
+
+.booking-form {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 2rem 2rem 2.1rem;
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.35);
+}
+
+.booking-form h3 {
+  font-size: 1.7rem;
+}
+
+.form-intro {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.booking-form label {
+  display: block;
+  margin-top: 1.15rem;
+}
+
+.booking-form label > span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(185, 138, 47, 0.18);
+}
+
+.booking-form textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.field-error {
+  display: block;
+  font-style: normal;
+  font-size: 0.83rem;
+  color: #a43d2a;
+  margin-top: 0.35rem;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.form-success {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  padding: 0.9rem 1rem;
+  background: #edf3e8;
+  border: 1px solid var(--sage);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--forest);
+}
+
+.form-success svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--forest);
+}
+
+.form-success a {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+@media (max-width: 1020px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .booking-form {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .booking {
+    padding: 4rem 0;
+  }
+
+  .booking-details {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .booking-form {
+    padding: 1.6rem 1.3rem 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-bg-video {
+    display: none;
+  }
+}

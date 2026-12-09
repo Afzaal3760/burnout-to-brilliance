@@ -1,0 +1,499 @@
+.hero {
+  position: relative;
+  padding: 9.5rem 0 4.5rem;
+  background: linear-gradient(120deg, #f1f3e8 0%, #e9ede0 55%, #e4e9d8 100%);
+  overflow: hidden;
+}
+
+/* faint soft leaf shadows in the background */
+.hero-leaf-shadow {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.07;
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.hero-leaf-shadow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-leaf-shadow--tl {
+  top: -70px;
+  left: -90px;
+  width: 340px;
+  height: 340px;
+  transform: rotate(8deg);
+}
+
+.hero-leaf-shadow--bl {
+  bottom: -110px;
+  left: -70px;
+  width: 300px;
+  height: 300px;
+  transform: rotate(-14deg) scaleX(-1);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* ---------- left copy ---------- */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #4c5a4e;
+}
+
+.hero-eyebrow i {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.eyebrow-rule {
+  height: 1px;
+  width: 9rem;
+  background: var(--gold);
+  opacity: 0.75;
+}
+
+.hero-copy h1 {
+  position: relative;
+  font-size: clamp(3rem, 5.2vw, 4.6rem);
+  line-height: 0.98;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.hero-heading-sizer {
+  visibility: hidden;
+}
+
+.hero-heading-typed {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-heading-typed.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.78em;
+  margin-left: 0.08em;
+  vertical-align: -0.02em;
+  background: currentColor;
+  animation: hero-typing-caret 0.8s steps(2, start) infinite;
+}
+
+@keyframes hero-typing-caret {
+  to {
+    visibility: hidden;
+  }
+}
+
+.hero-copy h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.hero-lead {
+  margin: 1.1rem 0 1.5rem;
+  font-size: 1.04rem;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 33rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* bottom divider + gentle line */
+.hero-foot {
+  margin-top: 1.8rem;
+  max-width: 34rem;
+}
+
+.hero-foot-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.hero-foot-mark .rule {
+  flex: 0 1 6.5rem;
+}
+
+.leaf-mark {
+  width: 34px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.hero-foot-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-foot-line .rule {
+  flex: 1 1 auto;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.65;
+}
+
+.hero-foot-line p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.06rem;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+/* ---------- right media ---------- */
+.hero-media {
+  position: relative;
+}
+
+.sprig {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sprig-left {
+  width: 150px;
+  left: -32px;
+  top: 84px;
+  transform: rotate(-8deg);
+}
+
+.sprig-right {
+  width: 108px;
+  right: -26px;
+  top: 26px;
+  transform: rotate(14deg) scaleX(-1);
+}
+
+/* thin gold arch outline, offset up-right behind the photo */
+.arch-outline {
+  position: absolute;
+  z-index: 1;
+  top: -16px;
+  right: -16px;
+  bottom: 16px;
+  left: 16px;
+  border: 1.5px solid rgba(185, 138, 47, 0.8);
+  border-radius: 999px 999px 26px 26px;
+  pointer-events: none;
+}
+
+.arch-wrap {
+  position: relative;
+  z-index: 2;
+  border-radius: 999px 999px 26px 26px;
+  overflow: visible;
+  aspect-ratio: 1.05 / 1;
+  box-shadow: 0 26px 54px rgba(23, 63, 44, 0.22);
+}
+
+.arch-image-wrap {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.arch-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1.5px solid var(--gold-2);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Favor the left to keep her face and tea in frame. */
+  object-position: 35% center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-wrap:hover .arch-img {
+  transform: scale(1.06);
+}
+
+.quote-card {
+  position: absolute;
+  z-index: 4;
+  left: -4rem;
+  bottom: 1.4rem;
+  width: 13rem;
+  max-width: calc(100vw - 2rem);
+  padding: 1rem 1.3rem;
+  background: rgba(255, 253, 247, 0.97);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(23, 63, 44, 0.22);
+  text-align: center;
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.arch-wrap:hover .quote-card {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(23, 63, 44, 0.28);
+}
+
+.quote-card p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.35;
+  color: var(--forest);
+}
+
+.quote-copy--mobile {
+  display: none;
+}
+
+.quote-card .swoosh {
+  position: relative;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.quote-card .swoosh svg {
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+}
+
+/* soft gold arc sweeping under the photo */
+.hero-arc-bottom {
+  position: absolute;
+  z-index: 1;
+  left: -30px;
+  bottom: -8px;
+  width: calc(100% + 70px);
+  height: 120px;
+  pointer-events: none;
+}
+
+/* ---------- desktop: whole hero fits in one viewport ---------- */
+@media (min-width: 1021px) {
+  .hero {
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 0 2rem;
+  }
+
+  .arch-wrap {
+    max-height: calc(100dvh - 11rem);
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 1020px) {
+  .hero {
+    padding: 8rem 0 4.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .sprig,
+  .arch-outline,
+  .hero-arc-bottom {
+    display: none;
+  }
+
+  .arch-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .quote-card {
+    left: -4rem;
+    bottom: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile hero fits in one screen, like the Confidencia mobile hero fix:
+     text + button + photo all inside 100dvh, no scrolling. */
+  .hero {
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding: 4.5rem 0 0.75rem;
+  }
+
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-eyebrow {
+    order: 1;
+  }
+
+  .hero-copy h1 {
+    order: 2;
+  }
+
+  .hero-lead {
+    order: 3;
+  }
+
+  .hero-media {
+    order: 4;
+  }
+
+  .hero-actions {
+    order: 5;
+  }
+
+  .hero-foot {
+    order: 6;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .eyebrow-rule {
+    width: 4.5rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.3rem);
+    line-height: 1.08;
+  }
+
+  .hero-lead {
+    margin: 0.7rem 0 1rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    gap: 0.6rem;
+  }
+
+  .hero-actions .btn {
+    width: auto;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.82rem;
+  }
+
+  .hero-foot {
+    margin-top: 0.7rem;
+  }
+
+  .hero-foot-mark {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-foot-line p {
+    font-size: 0.9rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Photo sized by height so the whole arch is visible in one screen,
+     never zoomed or cropped by the viewport. */
+  .hero-media {
+    display: flex;
+    justify-content: center;
+  }
+
+  .quote-copy--desktop {
+    display: none;
+  }
+
+  .quote-copy--mobile {
+    display: block;
+  }
+
+  .arch-wrap {
+    flex: 0 0 auto;
+    height: clamp(180px, 34dvh, 280px);
+    width: auto;
+    max-width: 86vw;
+    margin: 0 auto;
+  }
+
+  /* Quote card: wide and short, bottom-left, compact, 2 lines max.
+     It sits over the table/book area, never over her face. */
+  .quote-card {
+    left: clamp(-4rem, -12vw, -0.75rem);
+    bottom: 0.75rem;
+    width: 13rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .quote-card p {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote-card {
+    left: clamp(-4rem, -12vw, -0.75rem);
+    bottom: 0.8rem;
+    width: 12.5rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .quote-card p {
+    font-size: 1.02rem;
+  }
+}
