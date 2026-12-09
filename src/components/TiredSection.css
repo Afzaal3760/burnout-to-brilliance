@@ -18,21 +18,6 @@
   font-size: 1.05rem;
 }
 
-.tired-copy p strong {
-  color: var(--ink);
-}
-
-.tired-summary-mobile {
-  display: none;
-}
-
-.tired-gold {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.3rem;
-  color: var(--gold);
-}
-
 /* ---------- transform pills ---------- */
 .transform-list {
   display: flex;
@@ -197,14 +182,6 @@
 }
 
 @media (max-width: 768px) {
-  .tired-copy > p:not(.kicker):not(.tired-summary-mobile) {
-    display: none;
-  }
-
-  .tired-summary-mobile {
-    display: block;
-  }
-
   .transform-to {
     display: flex;
     align-items: center;

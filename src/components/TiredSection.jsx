@@ -12,21 +12,8 @@ export default function TiredSection() {
             <h2 className="section-title">
               You’re running on empty, <em>and rest is never enough.</em>
             </h2>
-            <p className="tired-summary-desktop">
-              You’re exhausted. Stress has become your default setting, and somewhere along the
-              way, you’ve lost yourself.
-            </p>
-            <p className="tired-summary-mobile">
-              Practical steps can help you find your energy again.
-            </p>
-            <p>
-              <strong>It doesn’t have to stay this way.</strong> As an integrative Nutritional
-              Therapist specialising in fatigue, I combine evidence based nutrition with practical
-              mindset tools to help you break free from burnout, restore your vitality, and build
-              lasting good health.
-            </p>
-            <p className="tired-gold">
-              Giving YOU the tools to transform your health from the inside out.
+            <p className="tired-summary">
+              Personalised support to restore your energy and wellbeing.
             </p>
           </div>
 

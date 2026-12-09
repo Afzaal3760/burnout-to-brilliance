@@ -24,15 +24,10 @@ export default function About() {
             Hi, I’m <em>Sarah Mansell.</em>
           </h2>
           <p>
-            With a 30 year background bridging science and holistic health, I combine evidence
-            based nutrition with practical tools to help you break free from exhaustion for good.
+            With 30 years bridging science and holistic health, I combine practical nutrition and
+            mindset tools to help you restore energy and move beyond burnout.
           </p>
-          <p>
-            If stress, fatigue, or burnout have left you running on empty, I’m here to help you
-            restore your energy, support your wellbeing, and build sustainable habits that
-            seamlessly fit into your busy life.
-          </p>
-          <p className="about-tagline">Practical steps. Real transformation. Feel like yourself again…</p>
+          <p className="about-tagline">Practical steps. Lasting change. Feel like yourself again.</p>
           <p className="about-signature">
             Sarah Mansell <span>Integrative Nutritional Therapist · Fatigue Specialist</span>
           </p>
